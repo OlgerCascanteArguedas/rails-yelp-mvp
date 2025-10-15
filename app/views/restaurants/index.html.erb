@@ -1,0 +1,17 @@
+<h1 class="mb-4">All Restaurants</h1>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+  <% @restaurants.each do |restaurant| %>
+    <div class="col">
+      <div class="card shadow-sm h-100">
+        <div class="card-body">
+          <h5 class="card-title"><%= restaurant.name %></h5>
+          <p class="card-text text-muted"><%= restaurant.category.capitalize %></p>
+          <p class="mb-1"><strong>Address:</strong> <%= restaurant.address %></p>
+          <p><strong>Phone:</strong> <%= restaurant.phone_number %></p>
+          <%= link_to "See details", restaurant_path(restaurant), class: "btn btn-primary btn-sm mt-2" %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

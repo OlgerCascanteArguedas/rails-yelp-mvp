@@ -1,0 +1,11 @@
+<h1 class="mb-4">Add a New Restaurant</h1>
+
+<div class="card shadow-sm p-4">
+  <%= simple_form_for @restaurant do |f| %>
+    <%= f.input :name %>
+    <%= f.input :address %>
+    <%= f.input :phone_number, label: "Phone number" %>
+    <%= f.input :category, collection: ["chinese", "italian", "japanese", "french", "belgian"], prompt: "Choose a category" %>
+    <%= f.button :submit, "Create Restaurant", class: "btn btn-success" %>
+  <% end %>
+</div>
